@@ -4,4 +4,13 @@ node_modules/
 dist/
 .git/
 .vscode/
+.agents/
+AGENTS.md
+docs/audits/
+docs/stage-evidence/
+development/IMPLEMENTATION_STAGES.md
+development/ANTI_SLOP_CHECKLIST.md
+templates/DECISION_RECORD.md
+templates/STAGE_EVIDENCE.md
+research/REFERENCE_LIBRARY.md
 .DS_Store

@@ -20,7 +20,7 @@ Use these IDs in the implementation ledger and tests. All interview choices are 
 | R02.07 | Subtle OS sounds; consent and volume controls | AUDIO_SYSTEM |
 | R02.08 | Desktop shell and bespoke mobile OS; high consistency and interactivity | MOBILE_OS |
 | R02.09 | Extensive persistent personalization and full natural EN/ID switcher | DESIGN_SYSTEM |
-| R02.10 | External references, original execution, cute and fun rather than stiff | research/REFERENCE_LIBRARY |
+| R02.10 | External references, original execution, cute and fun rather than stiff | research/ASSET_LICENSING.md |
 | R03.01 | All 17 listed applications, including Gallery, fully functional | APPLICATIONS |
 | R03.02 | Poem names capybara during setup; full pet personality, customization, progression, all listed interactions | CAPYBARA_ENGINE |
 | R03.03 | Realistic piano, multiple octaves, sustain | AUDIO_SYSTEM |
@@ -42,11 +42,11 @@ Use these IDs in the implementation ledger and tests. All interview choices are 
 | R04.07 | Maximum visual quality, automatic adaptation | ANIMATION_SYSTEM |
 | R04.08 | Installable PWA, offline functionality, optional notifications | PWA_AND_NOTIFICATIONS |
 | R04.09 | Modern device/browser compatibility with graceful fallbacks | development/TESTING_MATRIX |
-| R04.10 | Relevant installed skills, missing custom skills, external research | `_development_archive/prompts/MASTER_PROMPT.md` |
-| R04.11 | Autonomous end-to-end development | development/IMPLEMENTATION_STAGES |
-| R04.12 | Public GitHub only reusable engine and safe demo content | development/RELEASE_CHECKLIST |
+| R04.10 | Relevant repository skills, missing custom skills, external research | research/ASSET_LICENSING.md |
+| R04.11 | Autonomous end-to-end development | development/ACCEPTANCE_CRITERIA.md |
+| R04.12 | Public GitHub only reusable engine and safe demo content | development/RELEASE_CHECKLIST.md |
 | R04.13 | Maximum-detail build kit; all credits: boot, About, signed romantic surprise | ROMANTIC_EXPERIENCE |
-| R04.14 | Unspecified details delegated to appropriate judgment; no further routine questions | AGENTS.md |
+| R04.14 | Unspecified details delegated to appropriate judgment; no further routine questions | repository maintainer instructions |
 
 ## Resolution and adopted creative decisions
 - D01: Public site contains safe public content. True private messages use explicitly recipient-restricted server delivery; public content is public even with no index or secret URL. No private media in repository or public cache. Recipient access is optional and separate from public launch.

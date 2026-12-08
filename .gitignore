@@ -2,6 +2,9 @@
 node_modules/
 dist/
 _development_archive/
+.agents/
+AGENTS.md
+.vscode/
 .env
 .env.*
 !.env.example

@@ -21,7 +21,7 @@ server/{auth,db,content,sync,push,validation}/
 migrations/
 tests/{unit,integration,e2e,fixtures,security,visual}/
 scripts/{audit,build,verify}/
-docs/{decisions,stage-evidence,release}/
+docs/{decisions,release}/
 ```
 Paths are suggestions; maintain equivalents and boundaries. Static build to dist, public web entry `/`, admin entry `/studio/` with dedicated bundle and auth. API routes `/api/...` as in contracts/API_CONTRACT.md; verify Vercel config and route precedence, avoid SPA fallback swallowing API or service worker. Serve same-origin only, HTTPS. Keep server imports and env vars out of frontend graph; inspect built output. Never put secrets in VITE_* or public environment variables. Use serverless DB, not ephemeral filesystem or memory for durable data. Candidate Neon free PostgreSQL via parameterized queries; migrations explicit and repeatable. Avoid ORM complexity unless warranted.
 

@@ -1,9 +1,0 @@
-# Server-only names, not real values. Do not copy into client variables.
-# Implement and document final exact names and setup.
-DATABASE_URL=
-ADMIN_PASSWORD_HASH=
-APP_ORIGIN=
-VAPID_PUBLIC_KEY=
-VAPID_PRIVATE_KEY=
-VAPID_SUBJECT=
-# No default credentials. Configure using protected local environment or hosting dashboard.
