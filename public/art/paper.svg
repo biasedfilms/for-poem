@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+<defs>
+<pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M2 0v8" stroke="#b68f75" opacity=".13" fill="none"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".17"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+<g id="flower" fill="#cb8590" stroke="#9f6a70" stroke-width="1.6">
+<path d="M0 2c-29-2-50-36-27-47 12-6 23 5 26 19 3-33 46-35 37-7-4 14-23 32-36 35C28-10 51 14 30 29 18 38 8 26 0 14-18 42-43 30-40 13-37 0-20-7 0 2Z"/>
+<circle r="8" fill="#e6bd79"/><path d="M-18-22-4-3m18-23L3-5m17 23L6 6m-29 12 17-13" fill="none"/>
+</g>
+<g id="leaf"><path d="M0 0c-61 0-75-34-84-61 34 13 76 13 84 61Z" fill="#839071" stroke="#59664e" stroke-width="2"/><path d="M0 0Q-29-25-71-50" fill="none" stroke="#59664e" stroke-width="2"/></g>
+</defs>
+<g filter="url(#grain)">
+<path fill="#ead3ae" d="M0 0h1200v760H0z"/><path fill="url(#weave)" d="M0 0h1200v760H0Z"/>
+<path d="M644 833c236-281 10-288 243-554m-59 226c52-91 124-73 176-136M842 420q-3-80 101-214m36 211q83-63 130-52M825 493q-131 23-207-57m-530 354q61-111-6-239m29 168q78-50 87-130" fill="none" stroke="#626f54" stroke-width="6" stroke-linecap="round"/>
+<use href="#leaf" transform="translate(840 429) rotate(42) scale(1.25)"/>
+<use href="#leaf" transform="translate(860 391) rotate(205) scale(1.4)"/>
+<use href="#leaf" transform="translate(808 487) rotate(16) scale(1.1)"/>
+<use href="#leaf" transform="translate(772 531) rotate(204) scale(1.4)"/>
+<use href="#leaf" transform="translate(910 342) rotate(47) scale(.93)"/>
+<use href="#leaf" transform="translate(1017 392) rotate(180)"/>
+<use href="#leaf" transform="translate(103 709) rotate(32)"/>
+<use href="#leaf" transform="translate(136 692) rotate(203)"/>
+<use href="#flower" transform="translate(887 278) rotate(-11) scale(1.37)"/>
+<use href="#flower" transform="translate(944 209) rotate(20) scale(.78)"/>
+<use href="#flower" transform="translate(619 436) rotate(-35) scale(.82)"/>
+<use href="#flower" transform="translate(1110 365) rotate(28) scale(.92)"/>
+<use href="#flower" transform="translate(81 548) rotate(-25) scale(.78)"/>
+<use href="#flower" transform="translate(198 588) rotate(31) scale(.56)"/>
+<path fill="none" stroke="#c59483" stroke-width="2" opacity=".52" d="M28 34h1144v692H28z"/>
+</g>
+</svg>

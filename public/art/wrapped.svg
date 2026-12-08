@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270">
+<ellipse cx="208" cy="239" rx="132" ry="13" fill="#8d5951" opacity=".15"/>
+<path d="m93 130 57-39 148 4 40 43-42 22-166-3Z" fill="#f1c2b5" stroke="#7c4e4e" stroke-width="3"/>
+<path d="m93 130 37 27 166 3 42-22-10 75-35 20-159-3-32-20Z" fill="#d99a9d" stroke="#7c4e4e" stroke-width="3"/>
+<path d="m130 157 4 73m162-70-3 73" fill="none" stroke="#7c4e4e" stroke-width="2"/>
+<path d="m155 94 29-2 92 68-1 72-29-.5v-72Z" fill="#f9e0ac" stroke="#8f6950" stroke-width="2"/>
+<path d="m94 131 24-17 179 4 20 18-187-1Z" fill="#f9e0ac" stroke="#8f6950" stroke-width="2"/>
+<path d="M223 122c-12-46-50-73-54-53-5 23 30 53 54 53Zm0 0c10-44 46-64 51-44 5 21-26 43-51 44Z" fill="#f9e0ac" stroke="#8f6950" stroke-width="3"/>
+<path d="M215 123q-32 13-51 39l24-6 1 16 41-45m-2-5q32 0 59 25l-23-1-4 15-35-31" fill="#f6d699" stroke="#8f6950" stroke-width="2"/>
+<path d="M210 125q1-13 13-12 13 0 14 13-3 8-14 8t-13-9Z" fill="#eecb8a" stroke="#8f6950" stroke-width="2"/>
+<path d="m152 182 4 9 9 3-9 3-4 10-3-10-9-3 9-3Zm155-14 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffe5d6"/>
+</svg>

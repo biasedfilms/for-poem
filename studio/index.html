@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>For Poem Studio</title>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <header class="studio-header">
+    <a href="/">For Poem</a>
+    <span data-en="Creator studio" data-id="Studio kreator">Creator studio</span>
+    <div class="language">
+      <label for="language" data-en="Language" data-id="Bahasa">Language</label>
+      <select id="language"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select>
+    </div>
+    <button id="logout" type="button" hidden data-en="Sign out" data-id="Keluar">Sign out</button>
+  </header>
+  <main>
+    <section id="sign-in" class="sign-in" aria-labelledby="sign-in-title">
+      <h1 id="sign-in-title" data-en="Creator sign-in" data-id="Masuk sebagai kreator">Creator sign-in</h1>
+      <p data-en="Open your drafts and manage letters for Poem." data-id="Buka draf dan kelola surat untuk Poem.">Open your drafts and manage letters for Poem.</p>
+      <form id="login">
+        <label for="password" data-en="Studio password" data-id="Kata sandi studio">Studio password</label>
+        <input id="password" type="password" name="password" autocomplete="current-password" maxlength="256" required>
+        <button class="primary" type="submit" data-en="Sign in" data-id="Masuk">Sign in</button>
+      </form>
+      <p id="auth-status" role="status"></p>
+    </section>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="library">
+        <h1 data-en="Your letters & surprises" data-id="Surat & kejutanmu">Your letters &amp; surprises</h1>
+        <button id="create" class="primary" type="button" data-en="New draft" data-id="Draf baru">New draft</button>
+        <label for="search" data-en="Search title or type" data-id="Cari judul atau jenis">Search title or type</label>
+        <input id="search" type="search">
+        <label for="filter" data-en="Show" data-id="Tampilkan">Show</label>
+        <select id="filter">
+          <option value="" data-en="All items" data-id="Semua item">All items</option>
+          <option value="draft" data-en="Drafts" data-id="Draf">Drafts</option>
+          <option value="published" data-en="Published" data-id="Terbit">Published</option>
+          <option value="withdrawn" data-en="Withdrawn" data-id="Ditarik">Withdrawn</option>
+        </select>
+        <ul id="items" class="items"></ul>
+        <p id="publish-status" class="caption"></p>
+        <details class="manage">
+          <summary data-en="Recipient access" data-id="Akses penerima">Recipient access</summary>
+          <p data-en="The code works once and expires after 48 hours. Give it to the recipient directly. Letters are visible to the hosting provider." data-id="Kode hanya bisa dipakai sekali dan berlaku selama 48 jam. Berikan langsung kepada penerima. Penyedia hosting bisa melihat isi surat.">The code works once and expires after 48 hours. Give it to the recipient directly. Letters are visible to the hosting provider.</p>
+          <div class="actions">
+            <button id="invite-button" type="button" data-en="Create or replace code" data-id="Buat atau ganti kode">Create or replace code</button>
+            <button id="revoke" type="button" data-en="Revoke recipient access" data-id="Cabut akses penerima">Revoke recipient access</button>
+          </div>
+          <div id="invite-result" hidden>
+            <label for="invite" data-en="One-time code" data-id="Kode sekali pakai">One-time code</label>
+            <input id="invite" type="text" readonly autocomplete="off" spellcheck="false">
+            <button id="copy-invite" type="button" data-en="Copy code" data-id="Salin kode">Copy code</button>
+            <button id="hide-invite" type="button" data-en="Hide code" data-id="Sembunyikan kode">Hide code</button>
+          </div>
+        </details>
+        <details class="manage">
+          <summary data-en="Import drafts" data-id="Impor draf">Import drafts</summary>
+          <p data-en="Exported files may contain private writing. Import creates new drafts." data-id="Berkas ekspor mungkin berisi tulisan pribadi. Impor membuat draf baru.">Exported files may contain private writing. Import creates new drafts.</p>
+          <label for="import-file" data-en="Studio JSON export" data-id="Ekspor JSON Studio">Studio JSON export</label>
+          <input id="import-file" type="file" accept=".json,application/json">
+        </details>
+      </aside>
+      <section class="paper" aria-labelledby="editor-title">
+        <p id="studio-status" role="status" aria-live="polite"></p>
+        <p id="nothing-selected" data-en="Select a draft to begin." data-id="Pilih draf untuk mulai.">Select a draft to begin.</p>
+        <div id="editor" hidden>
+          <h2 id="editor-title" data-en="Draft" data-id="Draf">Draft</h2>
+          <form id="draft-form">
+            <div class="properties">
+              <label><span data-en="Type" data-id="Jenis">Type</span>
+                <select id="type"><option value="letter" data-en="Letter" data-id="Surat">Letter</option><option value="surprise" data-en="Surprise" data-id="Kejutan">Surprise</option></select>
+              </label>
+              <label><span data-en="Publication visibility" data-id="Jangkauan publikasi">Publication visibility</span>
+                <select id="visibility"><option value="recipient" data-en="Recipient only" data-id="Khusus penerima">Recipient only</option><option value="public" data-en="Public" data-id="Publik">Public</option></select>
+              </label>
+            </div>
+            <p id="visibility-note" class="caption"></p>
+            <fieldset id="locale-en">
+              <legend>English</legend>
+              <div class="locale-fields"></div>
+            </fieldset>
+            <fieldset id="locale-id">
+              <legend>Bahasa Indonesia</legend>
+              <div class="locale-fields"></div>
+            </fieldset>
+            <div class="actions">
+              <button id="save" class="primary" type="submit" data-en="Save draft" data-id="Simpan draf">Save draft</button>
+              <button id="publish" type="button" data-en="Publish" data-id="Terbitkan">Publish</button>
+              <button id="withdraw" type="button" data-en="Withdraw" data-id="Tarik publikasi">Withdraw</button>
+              <button id="discard" type="button" data-en="Discard draft" data-id="Buang draf">Discard draft</button>
+              <button id="export" type="button" data-en="Export draft and history" data-id="Ekspor draf dan riwayat">Export draft and history</button>
+              <button id="send-notification" type="button" hidden data-en="Notify subscribers" data-id="Beri tahu pelanggan">Notify subscribers</button>
+            </div>
+          </form>
+          <section class="preview" aria-labelledby="preview-heading">
+            <h2 id="preview-heading" data-en="Reader preview" data-id="Pratinjau pembaca">Reader preview</h2>
+            <div class="properties">
+              <label><span data-en="Preview language" data-id="Bahasa pratinjau">Preview language</span>
+                <select id="preview-locale"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select>
+              </label>
+              <label><span data-en="Preview width" data-id="Lebar pratinjau">Preview width</span>
+                <select id="preview-width"><option value="wide" data-en="Desktop" data-id="Desktop">Desktop</option><option value="narrow" data-en="Phone" data-id="Ponsel">Phone</option></select>
+              </label>
+            </div>
+            <p id="preview-status" class="caption"></p>
+            <article id="reader" class="reader"></article>
+          </section>
+          <section class="history" aria-labelledby="history-heading">
+            <h2 id="history-heading" data-en="Revision history" data-id="Riwayat revisi">Revision history</h2>
+            <button id="preview-draft" type="button" data-en="Preview current draft" data-id="Pratinjau draf saat ini">Preview current draft</button>
+            <ul id="revisions"></ul>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+.settings-page{padding:12px clamp(11px,3vw,23px) 24px;display:grid;gap:12px}
+.settings-group{border:1px solid var(--line);border-radius:9px;background:var(--raised);padding:12px;min-width:0}
+.settings-group h3{font:500 23px/1.15 var(--display);margin-bottom:7px}
+.settings-group p{font-size:13px;color:var(--muted);margin-bottom:7px}
+.setting-line{min-height:39px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:8px;font-size:13px}
+.setting-field{min-width:0;max-width:65%;display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.settings-page select,.settings-page input:not([type=checkbox]):not([type=range]){max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px;font-size:13px}
+.settings-page input[type=color]{width:39px;height:29px}
+.settings-page input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.settings-page input[type=range]{max-width:100%;accent-color:var(--accent)}
+.settings-group>.action,.settings-backup>.action{margin:8px 5px 0 0}
+.settings-arrangement,.settings-backup{margin-top:10px}
+.settings-arrangement summary,.settings-backup summary{cursor:pointer;font-weight:650;margin-bottom:7px}
+.settings-arrangement ol{margin:0;padding:0;list-style:none}
+.settings-arrangement li{display:flex;gap:4px;align-items:center;border-top:1px solid var(--line);padding:3px 0}
+.settings-arrangement li span{flex:1;font-size:13px}
+.settings-arrangement li button{background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:32px;min-height:34px}
+.settings-backup fieldset{border:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:3px;min-width:0}
+.settings-backup fieldset label{font-size:13px;display:flex;align-items:center;gap:3px}
+.settings-backup fieldset legend{font-size:13px;color:var(--muted)}
+.settings-backup>input,.backup-preview{margin-top:8px}
+.settings-extensions{display:grid;gap:12px}
+.settings-extensions .action{margin:4px 3px 0 0}
+@media(max-width:410px){.settings-arrangement li{gap:2px}.settings-arrangement li button{min-width:29px}.setting-field{max-width:60%}.settings-group{padding:9px}}

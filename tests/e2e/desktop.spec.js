@@ -1,0 +1,205 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const selector=id=>`.app-window[data-app="${id}"]`;
+const app=(page,id)=>page.locator(selector(id));
+const launch=(page,id)=>page.locator(`.app-grid [data-launch="${id}"]`).click();
+async function start(page,{pet=''}={}) {
+  await page.goto('/');
+  await page.getByRole('button',{name:'Skip opening',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Welcome to For Poem'})).toBeVisible();
+  if(pet)await page.getByLabel('Name your capybara').fill(pet);
+  await page.getByRole('button',{name:'Open desktop'}).click();
+  await expect(app(page,'music-box').getByRole('heading',{name:'A small delivery'})).toBeVisible();
+}
+async function desktop(page) {
+  await start(page);
+  await app(page,'music-box').getByRole('button',{name:'Close',exact:true}).click();
+  await expect(app(page,'music-box')).toHaveCount(0);
+}
+test('cold start and complete the Music Box, then reload the kept decoration',async({page})=>{
+  const issues=[];
+  page.on('pageerror',error=>issues.push(error.message));
+  await start(page,{pet:'Miso'});
+  const gift=app(page,'music-box');
+  await gift.getByRole('button',{name:'Untie the ribbon'}).press('Enter');
+  await gift.getByRole('button',{name:'Wind and play'}).click();
+  await expect(gift.getByRole('button',{name:'Stop'})).toBeVisible();
+  await gift.getByRole('button',{name:'Open the note'}).click();
+  await expect(gift.getByText('Mikael Kalesaran')).toBeVisible();
+  await gift.getByRole('button',{name:'Keep on my desktop'}).click();
+  await expect(gift.getByRole('status')).toHaveText('On your desktop.');
+  await gift.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(gift).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Miso',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Open Music Box',exact:true}).click();
+  await expect(gift.getByRole('button',{name:'Wrap it again'})).toBeVisible();
+  expect(issues).toEqual([]);
+});
+test('eight windows, keyboard move and resize, snap, minimize, and locale persistence',async({page})=>{
+  await desktop(page);
+  const ids=['letters','garden','piano','capybara','focus','settings','weather','calculator'];
+  for(const id of ids) await launch(page,id);
+  await expect(page.locator('.app-window')).toHaveCount(8);
+  const calc=app(page,'calculator');
+  await expect(calc.getByRole('heading',{name:'Calculator'}).first()).toBeVisible();
+  await calc.evaluate(node=>Promise.allSettled(node.getAnimations({subtree:true}).filter(animation=>animation.effect.getTiming().iterations!==Infinity).map(animation=>animation.finished)));
+  const before=await calc.boundingBox();
+  await page.keyboard.press('Alt+ArrowRight');
+  const moved=await calc.boundingBox();
+  expect(moved.x-before.x).toBe(16);
+  await page.keyboard.press('Alt+Shift+ArrowRight');
+  expect((await calc.boundingBox()).width-moved.width).toBe(16);
+  await calc.getByRole('button',{name:'Maximize or restore'}).click();
+  await expect.poll(async()=>(await calc.boundingBox()).width).toBeGreaterThan(1200);
+  await calc.getByRole('button',{name:'Minimize',exact:true}).click();
+  await expect(calc).toBeHidden();
+  await page.getByRole('button',{name:'Ganti ke Bahasa Indonesia'}).click();
+  await expect(page.getByRole('region',{name:'Aplikasi'})).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('region',{name:'Aplikasi'})).toBeVisible();
+  await expect(page.locator('.app-window')).toHaveCount(8);
+});
+test('mobile home, app switcher and browser back work at 320 CSS pixels',async({page})=>{
+  await page.setViewportSize({width:320,height:720});
+  await start(page);
+  await expect(page.locator('.shell')).toHaveAttribute('data-app-open','true');
+  await page.goBack();
+  await expect(page.locator('.shell')).toHaveAttribute('data-app-open','false');
+  await launch(page,'piano');
+  await expect(app(page,'piano').getByRole('heading',{name:'Piano',exact:true}).first()).toBeVisible();
+  await app(page,'piano').getByRole('button',{name:'Home'}).click();
+  await expect(page.getByRole('region',{name:'Applications'})).toBeVisible();
+  await page.getByRole('navigation',{name:'Taskbar'}).getByRole('button',{name:'Open windows'}).click();
+  await page.getByRole('dialog').getByRole('button',{name:'Music Box'}).click();
+  await expect(app(page,'music-box')).toBeVisible();
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.querySelector('.app-window:not([hidden])').getBoundingClientRect().width>innerWidth);
+  expect(overflow).toBe(false);
+  await page.setViewportSize({width:1366,height:900});
+  await expect(app(page,'music-box')).toBeVisible();
+});
+test('anonymous desktop generates no third-party requests and has no critical axe violations',async({page})=>{
+  const external=[];
+  page.on('request',request=>{const url=new URL(request.url());if(/^https?:$/.test(url.protocol)&&url.host!=='127.0.0.1:4372')external.push(url.origin);});
+  await desktop(page);
+  const results=await new AxeBuilder({page}).analyze();
+  expect(results.violations.filter(item=>item.impact==='critical')).toEqual([]);
+  expect(external).toEqual([]);
+});
+test('installed worker reloads the desktop and downloaded arcade offline without private paths',async({page,context,browserName})=>{
+  test.skip(browserName!=='chromium','Offline and service worker cache set are verified in Chromium');
+  await desktop(page);
+  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>{}));
+  await launch(page,'settings');
+  const settings=app(page,'settings');
+  await settings.getByRole('button',{name:'Download arcade',exact:true}).click();
+  await expect(settings.getByText('The arcade is saved on this device.')).toBeVisible();
+  const cacheKeys=await page.evaluate(async()=> (await Promise.all((await caches.keys()).filter(name=>name.startsWith('poem-')).map(async name=>(await (await caches.open(name)).keys()).map(key=>new URL(key.url).pathname)))).flat());
+  expect(cacheKeys.filter(path=>path.startsWith('/api/')||path.startsWith('/studio/'))).toEqual([]);
+  expect(cacheKeys).toContain('/index.html');
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('region',{name:'Applications'})).toBeVisible();
+  await launch(page,'arcade');
+  await expect(app(page,'arcade').getByRole('heading',{name:'Arcade',exact:true}).first()).toBeVisible();
+  await expect(app(page,'arcade').getByText('This app could not open.')).toHaveCount(0);
+  await context.setOffline(false);
+});
+test('themes, decoration controls and device backup work through Settings',async({page,browserName})=>{
+  test.skip(browserName!=='chromium','Settings appearance and download flow verified in Chromium');
+  await desktop(page);
+  await launch(page,'settings');
+  const settings=app(page,'settings');
+  await settings.getByRole('button',{name:'Maximize or restore'}).click();
+  const themeChoice=settings.getByRole('combobox',{name:'Theme',exact:true});
+  for(const theme of ['blush','tea','lavender','garden']) {
+    await themeChoice.selectOption(theme);
+    await expect(themeChoice).toHaveValue(theme);
+    await expect(page.locator('.shell')).toHaveAttribute('data-theme',theme);
+    const audit=await new AxeBuilder({page}).analyze();
+    expect(audit.violations.filter(item=>['critical','serious'].includes(item.impact))).toEqual([]);
+  }
+  await settings.getByRole('combobox',{name:'Decoration',exact:true}).selectOption('flower');
+  await settings.getByText('Arrange decoration',{exact:true}).click();
+  const rotation=settings.getByRole('slider',{name:'Rotation',exact:true});
+  await rotation.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.scene-decoration')).toHaveCSS('transform',/matrix/);
+  await settings.getByText('Device backup',{exact:true}).click();
+  await settings.getByRole('checkbox',{name:'Desktop and settings',exact:true}).check();
+  const download=page.waitForEvent('download');
+  await settings.getByRole('button',{name:'Export selected data',exact:true}).click();
+  const backup=await download;
+  expect(backup.suggestedFilename()).toBe('for-poem-backup.json');
+  await settings.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(settings).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('.shell')).toHaveAttribute('data-theme','garden');
+  await expect(page.getByRole('button',{name:'Open Garden',exact:true})).toBeVisible();
+});
+test('pet care changes the rendered pose and ambient climbing releases on resize',async({page,browserName})=>{
+  test.skip(browserName!=='chromium','Character geometry and care flow verified in Chromium');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.clock.install({time:new Date('2026-12-07T09:00:00')});
+  await page.goto('/');
+  await page.getByRole('button',{name:'Skip opening',exact:true}).click();
+  await page.getByRole('button',{name:'Open desktop'}).click();
+  const gift=app(page,'music-box');
+  await gift.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(gift).toHaveCount(0);
+  await launch(page,'capybara');
+  const pet=app(page,'capybara');
+  await pet.getByRole('button',{name:'Feed',exact:true}).click();
+  await expect(pet.locator('[data-character-pose="eat"]')).toBeVisible();
+  await pet.getByRole('button',{name:'Bath',exact:true}).click();
+  await expect(pet.locator('.character-bubbles')).toBeVisible();
+  await page.clock.fastForward(4000);
+  await pet.getByRole('button',{name:'Close',exact:true}).click();
+  await expect(pet).toHaveCount(0);
+  await launch(page,'letters');
+  await page.clock.fastForward(18010);
+  await expect(page.locator('.shell > .companion [data-character-pose="climb"]')).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('.scene > .companion')).toHaveCount(1);
+});
+test('the selected Focus widget displays the saved timer and returns to its app',async({page,browserName})=>{
+  test.skip(browserName!=='chromium','Widget data is shared across shells and checked in Chromium');
+  await desktop(page);
+  await launch(page,'focus');
+  const focus=app(page,'focus');
+  await focus.getByRole('button',{name:'Start',exact:true}).click();
+  await launch(page,'settings');
+  await app(page,'settings').getByRole('combobox',{name:'Widget',exact:true}).selectOption('focus');
+  await expect(page.locator('.scene-date')).toHaveText(/Focus · (25:00|24:\d{2})/);
+  await page.getByRole('navigation',{name:'Taskbar'}).getByRole('button',{name:'Show desktop',exact:true}).click();
+  await page.locator('.scene-date').click();
+  await expect(focus).toBeVisible();
+  await expect(focus.getByRole('button',{name:'Pause',exact:true})).toBeVisible();
+});
+
+test('companion shelf, wardrobe and quick care changes work across viewport sizes',async({page})=>{
+  await desktop(page);
+  const shelf=page.locator('.companion-shelf');
+  await expect(shelf.locator('.shelf-widget')).toHaveCount(3);
+  for(const width of [320,390,768,1280]){
+    await page.setViewportSize({width,height:800});
+    await expect(shelf).toBeVisible();
+    expect(await shelf.evaluate(node=>node.getBoundingClientRect().right<=innerWidth+1)).toBe(true);
+  }
+  await launch(page,'capybara');
+  const pet=app(page,'capybara');
+  await pet.getByRole('button',{name:'Pick up',exact:true}).click();
+  await expect(pet.locator('[data-character-pose=held]')).toBeVisible();
+  await pet.getByRole('button',{name:'Feed',exact:true}).click();
+  await expect(pet.locator('[data-character-pose=eat]')).toBeVisible();
+  await pet.getByRole('button',{name:'Wardrobe',exact:true}).click();
+  await pet.locator('[data-game-control=wardrobe-cap-paper]').click();
+  await pet.locator('[data-game-control=equip]').click();
+  await expect(pet.getByRole('status')).toHaveText('Outfit saved.');
+  await pet.getByRole('button',{name:'Care',exact:true}).click();
+  await expect(pet.locator('.pet-animal svg .capy-head .capy-outfit path').first()).toBeVisible();
+  await pet.getByRole('button',{name:'Stretch',exact:true}).click();
+  await expect(pet.locator('[data-character-pose=stretch]')).toBeVisible();
+});

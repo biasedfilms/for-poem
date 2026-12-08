@@ -1,0 +1,22 @@
+.gift{min-height:100%;padding:18px clamp(12px,4vw,32px) 25px;display:grid;align-content:center;justify-items:center;gap:4px;background:var(--paper)}
+.gift-illustration{position:relative;width:min(100%,390px);margin:0 auto}
+.gift-object{width:100%;display:block;padding:0;border:0;background:none;border-radius:14px;touch-action:pan-y}
+.gift-object img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 10px #825e472b)}
+@media(hover:hover) and (pointer:fine){button.gift-object:hover img{transform:rotate(-2deg)}}
+.gift-object img{transition:transform .55s var(--motion-ease-out,cubic-bezier(.23,1,.32,1))}
+.gift-copy{animation:gift-copy-reveal .7s var(--motion-ease-out,cubic-bezier(.23,1,.32,1)) both}
+@keyframes gift-copy-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.gift-copy{text-align:center;width:min(100%,470px)}
+.gift-copy h3{font:500 clamp(23px,5vw,38px)/1.12 var(--display);letter-spacing:-.035em;margin:0 0 12px}
+.gift-copy h3:focus{outline:none}
+.gift-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.gift-note{margin:0 auto 14px;padding:14px 18px;text-align:left;border:1px solid var(--line);border-radius:5px;background:var(--raised);box-shadow:1px 3px 0 var(--shadow);font:18px/1.45 var(--display)}
+.gift-note footer{margin-top:8px;font-style:italic;font-size:15px;color:var(--muted)}
+.gift-saved{margin-top:10px;font-size:13px;color:var(--muted)}
+.gift[data-step=letter] .gift-illustration,.gift[data-step=kept] .gift-illustration{width:min(68%,270px)}
+.gift[data-step=playing] .gift-object img{animation:box-tap .36s alternate infinite}
+.gift-score{position:absolute;top:20%;right:22%;display:flex;gap:5px;pointer-events:none}
+.gift-score i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:tune-rise 1.44s infinite ease-out}
+.gift-score i:nth-child(2){animation-delay:.36s}.gift-score i:nth-child(3){animation-delay:.72s}
+@keyframes box-tap{to{transform:translateY(-2px) rotate(.3deg)}}
+@keyframes tune-rise{from{opacity:0;transform:translateY(8px)}25%{opacity:1}to{opacity:0;transform:translateY(-25px)}}

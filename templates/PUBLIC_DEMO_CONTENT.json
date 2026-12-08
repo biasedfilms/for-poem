@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "content": [
+    {
+      "id": "welcome-letter",
+      "type": "letter",
+      "visibility": "public",
+      "revision": 1,
+      "locales": {
+        "en": {
+          "title": "Make yourself at home",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A little space to play, make something, or do nothing for a while. Hope you enjoy it."
+            }
+          ]
+        },
+        "id": {
+          "title": "Anggap saja tempat sendiri",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Tempat kecil untuk bermain, berkarya, atau santai sebentar. Semoga kamu suka."
+            }
+          ]
+        }
+      },
+      "credit": "Mikael Kalesaran"
+    }
+  ]
+}

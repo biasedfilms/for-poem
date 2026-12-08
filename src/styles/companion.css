@@ -1,0 +1,74 @@
+/* Companion shelf and a single animation rig for desktop, room and wardrobe. */
+.companion-shelf{position:absolute;top:48px;right:14px;display:grid;gap:5px;width:184px;z-index:3}
+.companion-shelf[hidden]{display:none}
+.shelf-widget{display:flex;align-items:center;gap:7px;text-align:left;min-height:47px;padding:5px 7px;color:var(--ink);background:var(--surface);border:1px solid var(--edge-dark);box-shadow:var(--bevel),1px 2px #4b3b3524;min-width:0;transition:background-color .14s,transform .14s}
+.shelf-widget>svg,.shelf-widget>img{flex:none;width:30px;height:30px;object-fit:contain}
+.shelf-copy{display:grid;gap:2px;min-width:0}.shelf-copy strong{font-size:11px;line-height:1.2}.shelf-value{font-size:10px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.shelf-widget:active{box-shadow:inset 1px 1px var(--edge-dark);transform:translateY(1px)}
+@media(hover:hover) and (pointer:fine){.shelf-widget:hover{background:var(--raised);transform:translateX(-2px)}}
+.pet-habitat{min-height:260px;border-radius:0;box-shadow:inset 1px 1px #fff8e7,1px 1px var(--edge-dark);background-color:#efddca}
+.pet-title,.pet-mood,.pet-counter{border-radius:0;background:#fff7e9eb;padding:3px 8px;color:#584337}
+.pet-counter{font-size:11px;z-index:1}.pet-animal{width:min(66%,245px);min-height:0}.pet-animal svg{max-height:176px}
+.pet-habitat[data-pose] .pet-animal,.pet-habitat[data-pose] .pet-animal svg,.companion[data-pose] svg{transform:none;animation:none}
+[data-character-pose] .character-body{transform-origin:60px 92px}
+[data-character-pose=idle] .character-body{animation:capy-breath 4.8s ease-in-out infinite}
+[data-character-pose=idle] .capy-head{transform-origin:53px 61px;animation:capy-listen 11s ease-in-out infinite}
+[data-character-pose=happy] .character-body{animation:capy-happy .7s ease-in-out 2}
+[data-character-pose=play] .character-body{animation:character-step .32s ease-in-out 5 alternate}
+[data-character-pose=play] .capy-toy{animation:capy-toy-wiggle .5s ease-in-out 4;transform-origin:9px 12px}
+[data-character-pose=held] .character-body{transform:translateY(-7px) rotate(-5deg)}
+[data-character-pose=sleep] .character-body{animation:capy-nap 3.8s ease-in-out infinite}
+[data-character-pose=sit] .character-body{transform:none}
+[data-character-pose=peek] .character-body{animation:capy-peek .75s ease-in-out both}
+[data-character-pose=bath] .character-body{animation:character-nibble .9s ease-in-out infinite alternate}
+.capy-hearts{transform-origin:80px 23px;animation:capy-heart .9s ease-out both}.capy-dream{animation:capy-dream 2.8s ease-in-out infinite}
+@keyframes capy-breath{50%{transform:scale(1.012,.984)}}
+@keyframes capy-listen{0%,40%,53%,100%{rotate:0deg}46%{rotate:-3deg}}
+@keyframes capy-happy{0%,100%{transform:none}42%{transform:translateY(-5px) rotate(-4deg)}}
+@keyframes capy-nap{0%,100%{transform:scaleY(.83)}50%{transform:scaleY(.86)}}
+@keyframes capy-peek{from{transform:translateX(5px)}to{transform:translateX(-4px) rotate(-5deg)}}
+@keyframes capy-heart{from{opacity:0;transform:translateY(5px) scale(.65)}45%{opacity:1;transform:translateY(-3px) scale(1.06)}to{opacity:1;transform:none}}
+@keyframes capy-dream{0%,100%{opacity:.55;translate:0 2px}50%{opacity:1;translate:0 -3px}}
+@keyframes capy-toy-wiggle{50%{rotate:8deg}}
+.shell[data-rendering=low] :is(.character-body,.capy-head,.capy-eye,.capy-dream,.capy-hearts,.capy-toy,.character-bubbles,.pet-bubbles i){animation:none!important}
+.shell[data-rendering=low] [data-character-pose=sleep] .character-body{transform:scaleY(.83)}
+.shell[data-reduced-motion=true] [data-character-pose=sleep] .character-body{transform:scaleY(.83)}
+@media(prefers-reduced-motion:reduce){[data-character-pose] *,.pet-bubbles i{animation:none!important}.shelf-widget{transition:none}[data-character-pose=sleep] .character-body{transform:scaleY(.83)}}
+@media(max-width:760px){.companion-shelf{top:42px;left:9px;right:9px;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.shelf-widget{min-height:45px;gap:4px;padding:4px}.shelf-widget>svg,.shelf-widget>img{width:21px;height:24px}.shelf-copy strong{font-size:10px}.shelf-value{font-size:9px}.desktop-home:has(.companion-shelf:not([hidden])) .launcher{top:98px}.pet-habitat{min-height:240px}.pet-animal svg{max-height:150px}.pet-controls .action{min-height:44px}.pet-buddy{width:66px;height:auto;right:3%;bottom:46px}}
+@media(max-width:350px){.shelf-widget>svg,.shelf-widget>img{display:none}.shelf-widget{justify-content:center;text-align:center}.shelf-copy strong{font-size:11px}}
+@media(max-height:480px) and (pointer:coarse) and (min-width:600px){.companion-shelf{top:68px;left:auto;right:8px;width:148px;grid-template-columns:1fr;gap:2px}.shelf-widget{min-height:34px;padding:3px}.desktop-home:has(.companion-shelf:not([hidden])) .launcher{top:8px}.desktop-home:has(.companion-shelf:not([hidden])) .companion{width:78px;bottom:3%;right:10px}}
+@media(min-width:761px) and (max-height:430px){.companion-shelf{width:152px;gap:3px}.shelf-widget{min-height:35px;padding:3px}.shelf-widget>svg,.shelf-widget>img{width:24px;height:24px}}
+
+[data-character-pose=stretch] .character-body{animation:capy-stretch 1.8s ease-in-out both}
+[data-character-pose=sniff] .capy-head{transform-origin:53px 61px;animation:capy-sniff .36s ease-in-out 4 alternate}
+@keyframes capy-stretch{0%,100%{transform:none}35%,65%{transform:scale(1.06,.87)}}
+@keyframes capy-sniff{to{transform:translateY(-2px) rotate(-4deg)}}
+.pet-controls .action[data-pet-action]{transition:background-color .12s,box-shadow .12s}.pet-controls .action:active{box-shadow:inset 1px 1px var(--edge-dark)}
+
+.companion[data-pose=held]{transform:none}
+
+/* Character-local effects. No layout animation, timers or added runtime requests. */
+[data-character-pose=idle] .capy-ear{transform-origin:61px 29px;animation:capy-ear-twitch 13s ease-in-out infinite}
+[data-character-pose=curious] .capy-ear{transform-origin:61px 29px;animation:capy-ear-twitch 1s ease-in-out 1}
+.capy-snack{transform-origin:23px 66px;animation:capy-snack-nibble .42s ease-in-out 5 alternate}
+.capy-notes,.capy-sparkles,.capy-scent{animation:capy-little-mark 1.15s ease-in-out 2}
+@keyframes capy-ear-twitch{0%,42%,50%,100%{transform:none}44%,48%{transform:rotate(-9deg)}46%{transform:rotate(3deg)}}
+@keyframes capy-snack-nibble{to{transform:translateY(-1.5px) rotate(-2deg)}}
+@keyframes capy-little-mark{0%,100%{opacity:.7;transform:none}50%{opacity:1;transform:translateY(-3px)}}
+.shell[data-rendering=low] :is(.capy-ear,.capy-snack,.capy-notes,.capy-sparkles,.capy-scent){animation:none!important}
+
+[data-character-pose=walk] :is(.capy-near-paw,.capy-near-foot),[data-character-pose=run] :is(.capy-near-paw,.capy-near-foot){animation:capy-footstep .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 15%}
+[data-character-pose=walk] .capy-near-foot{animation-delay:-.5s}
+[data-character-pose=run] :is(.capy-near-paw,.capy-near-foot){animation-duration:.25s}
+[data-character-pose=run] .capy-near-foot{animation-delay:-.25s}
+@keyframes capy-footstep{from{transform:rotate(-4deg)}to{transform:translateY(-1px) rotate(5deg)}}
+@media(hover:hover) and (pointer:fine){.scene-decoration img[src$="/capybara-sticker.svg"]{transition:rotate .2s ease-out}.scene-decoration button:hover img[src$="/capybara-sticker.svg"]{rotate:-4deg}}
+.shell[data-rendering=low] :is(.capy-near-paw,.capy-near-foot){animation:none!important}
+@media(prefers-reduced-motion:reduce){.scene-decoration img[src$="/capybara-sticker.svg"]{transition:none!important;rotate:0deg!important}}
+.shell[data-reduced-motion=true] .scene-decoration img[src$="/capybara-sticker.svg"]{rotate:0deg!important}
+
+/* Onsen prop motion is isolated to the companion and respects both motion settings. */
+.capy-bath-duck{transform-box:fill-box;transform-origin:center;animation:capy-duck-bob 1.8s ease-in-out infinite}
+@keyframes capy-duck-bob{50%{transform:translateY(-1px) rotate(3deg)}}
+.shell[data-rendering=low] .capy-bath-duck,.shell[data-reduced-motion=true] .capy-bath-duck{animation:none!important}
+@media(prefers-reduced-motion:reduce){.capy-bath-duck{animation:none!important}}

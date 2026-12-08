@@ -1,0 +1,40 @@
+.pet-page{padding:14px clamp(10px,3vw,23px) 20px;min-height:100%}
+.pet-tabs,.pet-controls,.pet-preferences{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.pet-habitat{position:relative;isolation:isolate;min-height:218px;margin-bottom:10px;display:grid;justify-items:center;align-content:center;gap:3px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f1dec2 url('/art/window.svg') center 41%/cover;color:#392d28}
+.pet-habitat::before{content:"";position:absolute;inset:61% 0 0;background:#ebcdb1;z-index:-1;border-top:3px solid #9b765a}
+.pet-habitat::after{content:"";position:absolute;inset:67% 22% 8%;background:#ba7e78;border:5px double #ebbeaa;border-radius:49%;z-index:-1}
+.pet-title,.pet-mood{z-index:1;background:#fff5e8eb;padding:3px 8px;border-radius:6px}
+.pet-title{font:500 22px var(--display)}
+.pet-mood{font-size:13px}
+.pet-animal{width:min(55%,210px);padding:0;border:0;background:none;touch-action:none}
+.pet-animal img,.pet-animal svg{display:block;width:100%;height:auto;max-height:139px;transform-origin:center 80%}
+.pet-buddy{position:absolute;bottom:35px;right:6%;transform:scaleX(-1)}
+.pet-bubbles{display:none;position:absolute;top:36%;left:33%;width:36%;pointer-events:none}
+.pet-bubbles i{display:inline-block;width:19px;height:19px;border-radius:50%;border:2px solid #547788;background:#cde6eeab;animation:bubbles 1s infinite alternate}
+.pet-bubbles i:nth-child(2){animation-delay:.25s}.pet-bubbles i:nth-child(3){animation-delay:.45s}
+.pet-habitat[data-pose=bath] .pet-bubbles{display:block}
+.pet-habitat:is([data-pose=happy],[data-pose=play],[data-pose=dress],[data-pose=curious]) .pet-animal img,.pet-habitat:is([data-pose=happy],[data-pose=play],[data-pose=dress],[data-pose=curious]) .pet-animal svg{animation:pet-lean .4s both}
+.pet-habitat:is([data-pose=eat],[data-pose=dance],[data-pose=run],[data-pose=walk]) .pet-animal img,.pet-habitat:is([data-pose=eat],[data-pose=dance],[data-pose=run],[data-pose=walk]) .pet-animal svg{animation:pet-step .45s infinite alternate}
+.pet-habitat[data-pose=held] .pet-animal{transform:translateY(-14px) rotate(-6deg)}
+.pet-habitat:is([data-pose=sit],[data-pose=sleep],[data-pose=peek]) .pet-animal{transform:scaleY(.85) translateY(8px)}
+.pet-preferences input,.pet-preferences select{background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+@keyframes bubbles{to{transform:translateY(-18px) scale(1.12)}}
+@keyframes pet-lean{to{transform:rotate(-5deg) translateY(-5px)}}
+@keyframes pet-step{to{transform:translateY(-7px) rotate(3deg)}}
+[data-character-pose] .character-body{transform-origin:60px 87px}
+[data-character-pose=walk] .character-body{animation:character-step .5s infinite alternate}
+[data-character-pose=run] .character-body{animation:character-step .25s infinite alternate}
+[data-character-pose=dance] .character-body,[data-character-pose=celebrate] .character-body{animation:character-dance .42s infinite alternate}
+[data-character-pose=eat] .character-body{animation:character-nibble .33s infinite alternate}
+[data-character-pose=held] .character-body{transform:translateY(-8px) rotate(-8deg)}
+[data-character-pose=sleep] .character-body,[data-character-pose=sit] .character-body{transform:scaleY(.82) translateY(17px)}
+[data-character-pose=peek] .character-body{transform:translateX(-8px) rotate(-9deg)}
+[data-character-pose=climb] .character-body{transform:rotate(-24deg) translateY(-5px)}
+[data-character-pose=land] .character-body{animation:character-land .65s both}
+[data-character-pose=happy] .character-body,[data-character-pose=dress] .character-body,[data-character-pose=curious] .character-body{animation:character-lean .5s both}
+.character-bubbles{animation:bubbles 1s infinite alternate}
+@keyframes character-step{to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes character-dance{to{transform:rotate(-7deg) translateY(-4px)}}
+@keyframes character-nibble{to{transform:rotate(-2deg) scaleY(.97)}}
+@keyframes character-land{30%{transform:scaleY(.8) scaleX(1.06)}to{transform:scale(1)}}
+@keyframes character-lean{to{transform:rotate(-4deg) translateY(-3px)}}

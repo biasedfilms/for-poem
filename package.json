@@ -1,0 +1,35 @@
+{
+  "name": "for-poem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/notices.js && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint src tests scripts server api studio vite.config.js playwright.config.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit",
+    "test:unit": "node --test tests/{core,pet,backup,local-apps,arcade,service,motion-lifecycle,system-sounds,refinement,companion-edition}.test.js",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run audit:assets && npm run audit:public",
+    "test:integration": "node --test tests/service-integration.test.js",
+    "test:privacy": "node --test tests/service.test.js",
+    "audit:assets": "node scripts/audit.js assets",
+    "audit:public": "node scripts/audit.js public"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "web-push": "4.0.0"
+  }
+}

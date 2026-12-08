@@ -1,0 +1,22 @@
+path,source,created_or_checked,rights,public_safe,attribution
+public/art/bloom.svg,Original project SVG,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+public/art/capybara.svg,Original project SVG,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+public/art/wrapped.svg and music-box.svg,Original project vector linework,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+public/art/pond.svg window.svg hill.svg paper.svg,Original project vector scenes with seeded strokes,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+public/icons/,Derivatives of the original bloom SVG,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+src/core/icons.js,Original app and system icon path drawings,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+src/games/,Original authored illustrations and procedural rendering,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+src/apps/gift.js and src/services/content.js,Original synthesized melodies,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+src/core/audio.js,Oscillator synthesis without imported samples,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+src/apps/local-assets.js,Original static local-app seed artwork,2026-12-06,Project-owned original pending public licensing decision,yes,For Poem
+System fonts,Platform-provided fonts; no bundled font files,2026-12-06,Operating system license,yes,System
+Weather data,Open-Meteo manual city forecast,2026-12-06,CC BY 4.0 data and noncommercial free endpoint terms,yes,Open-Meteo in Weather
+src/systems/character.js and src/styles/pet.css,Original vector character poses and named anchors,2026-12-07,Project-owned original pending public licensing decision,yes,For Poem
+public/art/retro/*.png,Indexed 48-color derivatives of original bundled SVG scenes,2026-12-07,Same as original project assets,yes,For Poem
+src/core/desktop-icons.js,Original 16 by 16 grid-based app glyphs,2026-12-07,Project-owned original pending public licensing decision,yes,For Poem
+src/games/art.js and public/art/capybara.svg,New original shared capybara vector paths; AI-assisted source authoring; no copied reference art,2026-12-07,Project artwork pending licensing decision,yes,For Poem
+src/core/system-sounds.js,Original procedural two-tone and startup signals; no sample files,2026-12-07,Project artwork pending licensing decision,yes,For Poem
+public/art/retro/*.png,Pastel palette grading of existing original indexed wallpapers,2026-12-07,Same as original project assets,yes,For Poem
+src/games/art.js and public/art/capybara.svg,Original AI-assisted layered SVG with anatomy and kawaii references in companion-edition report,2026-12-08,No external reference art copied; project artwork pending licensing decision,yes,For Poem
+src/games/art.js and public/art/capybara.svg and public/art/capybara-sticker.svg,AI-assisted original vector construction informed by user-supplied cartoon reference; no source pixels or traced paths imported,2026-12-08,Project artwork pending licensing decision; reference not distributed,yes,For Poem
+src/games/art.js and src/systems/character.js and public/art/capybara.svg and public/art/capybara-sticker.svg,AI-assisted original SVG implementation of the approved For Poem concept board; no reference pixels embedded,2026-12-08,Project artwork pending licensing decision,yes,For Poem

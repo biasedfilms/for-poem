@@ -1,0 +1,6 @@
+# Maintenance
+Public engine changes: branch, update safe fixtures, run verify, audit source and bundle, deploy with authorization, verify migration/offline. Private creator content: studio login, draft letter or surprise, edit bilingual text, preview, confirm recipient-only visibility, publish, optional generic notification to consenting subscribers. Rollback or withdraw; public or locally saved copies cannot be recalled. Never use git for real letters/photos. Revoke lost recipient invite/session. No read receipts or access to local journal.
+
+Recipient help: explain browser storage loss and same-device access risks, local backup/export, restore, optional encrypted sync categories and recovery code, delete remote vault, unsubscribe notifications, reset by category. No automatic private uploads. Local-only is not a promise of permanent storage or encryption.
+
+Outage: public safe content and local apps continue; studio shows unsaved state; sync bounded retry on online/user action; weather stale or unknown; push fallback in-app content refresh. Quota exhaustion disables affected network feature honestly, no paid upgrade. Review provider changes and test migrations. Maintain dependencies, license ledger and original asset sources. Do not monitor Poem's usage.

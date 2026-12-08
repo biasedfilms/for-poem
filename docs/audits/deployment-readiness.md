@@ -1,0 +1,350 @@
+# For Poem deployment readiness
+
+**Checked:** 2026-12-08  
+**Workspace state:** No `.git` metadata. The repository is not initialized or connected to a remote.  
+**Overall release status:** NO-GO.  
+**Preview recommendation:** NO-GO until an owner-authorized private repository, Neon/Vercel accounts and hosted preview are available and smoke-tested.  
+**Production recommendation:** NO-GO until preview GO, device/accessibility verification, source traceability and owner authorization are complete.
+
+## Verified release status
+
+F01 through F06 are implemented and locally verified. P01 remains responsive/emulated verification only. The product currently has no confirmed P0 leak or data-loss result, but the mandatory physical-device, assistive-technology, hosted-service and source-traceability gates remain unresolved.
+
+The public build and local application remain usable. Hosted Studio, recipient delivery, sync and push are not production-verified.
+
+## F01 through F06 resolution
+
+| Finding | Resolution | Verification status |
+|---|---|---|
+| F01 locale remount in Notes/Journal | Selection, unsaved draft and caret state survive locale remount and reload. | PASS: targeted cross-engine cases |
+| F02 WebKit onboarding focus | Focus waits for native dialog close and only acts while body owns focus. | PASS: 12 engine cases across Chromium, Firefox and WebKit |
+| F03 reduced-motion Arcade setup | Setup waits for opening or welcome readiness and skips opening only when present. | PASS: all three engines |
+| F04 Settings wait | Settings wait uses bounded selected-theme and applied-shell assertions. | PASS: Chromium targeted case |
+| F05 motion profiler readiness/selectors | Startup waits for opening or welcome; lifecycle checks target app windows. | PASS: desktop, throttled mobile and ten replay/Piano cycles |
+| F06 live-server smoke role | Applications assertion uses the accessible region role. | PASS: reload, Calculator, Piano and mobile navigation |
+
+No approved finding has a remaining implementation failure recorded.
+
+## Test reconciliation
+
+The pre-release audit is the historical failed baseline. It must not be rewritten as the latest result.
+
+| Check | Historical audit | Latest stabilization evidence |
+|---|---|---|
+| Full Playwright suite | FAIL: 144 tests, 122 passed, 14 skipped, 8 failed | PASS: 159 tests, 145 passed, 14 skipped, 0 failed across Chromium, Firefox and WebKit |
+| `npm run verify` | PASS, 60 unit tests | PASS, lint, typecheck, 60 unit tests, build and both audits |
+| `npm run test:privacy` | PASS, 5 tests | PASS, 5 tests |
+| Disposable PostgreSQL and Chromium integration | PASS, 8 tests | PASS, 8 tests, 0 failures or skips |
+| Live smoke | F06 script failed before correction | PASS after correction |
+| Motion profiler | F05 script defects | PASS after correction |
+
+The latest Playwright count is exact: **145 passed + 14 skipped + 0 failed = 159 tests**. The duration recorded for the latest run was 4.3 minutes. Fourteen skips are browser-matrix exclusions, not passes.
+
+Latest local evidence:
+
+- Node 26.14.0
+- npm 11.21.3
+- Playwright 1.65.2
+- `npm run verify`: PASS
+- `npm run test:e2e`: PASS, 145 passed, 14 skipped, 0 failed
+- `npm run test:privacy`: PASS, 5 tests
+- Integration: PASS, 8 tests
+- Public artifact audit: PASS
+- Live-server smoke: PASS
+- Motion profiler: PASS
+- 30-minute soak: PASS with limits, 146 cycles, no page errors. Heap trend and short-run retention remain inconclusive.
+
+The public artifact audit most recently printed gzip JavaScript 44,576 bytes and CSS 15,455 bytes.
+
+## Package and runtime evidence
+
+| Item | Exact repository value |
+|---|---|
+| Package | `for-poem` |
+| Node engine | `^24.0.0 || ^26.0.0` |
+| Lockfile | `package-lock.json`, lockfileVersion 3 |
+| Install | `npm ci --ignore-scripts` |
+| Verify | `npm run verify` |
+| Build | `npm run build` |
+| Preview | `npm run preview -- --port 4173` |
+| Output | `dist` |
+| Framework preset | `vite` |
+| Vite entries | `index.html`, `studio/index.html` |
+
+Current official Vercel documentation supports Node 26, 24 and 22 and sets 26 as the default. Use Node 26.x because the verified environment used Node 26.14.0 and the repository engine permits it. The exact patch version is selected by Vercel and does not need to be pinned.
+
+## Vercel configuration
+
+`vercel.json` exact settings:
+
+- Build command: `npm run build`
+- Install command: `npm ci --ignore-scripts`
+- Output directory: `dist`
+- Framework: `vite`
+- `/api/<route>` rewrite to `/api/bridge?route=<route>`
+- `/studio/` rewrite to `/studio/index.html`
+
+Security headers include nosniff, no-referrer, restrictive permissions policy and CSP. The CSP permits only same-origin scripts, same-origin connections plus `https://api.open-meteo.com`, same-origin/media/blob/data images and workers. Private Studio and private API responses use no-store in application code or Vercel routing.
+
+The service worker is generated by `vite.config.js` with a content-hashed shell. It excludes private Studio/API paths according to repository smoke evidence.
+
+Official references:
+
+- [Vercel Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+- [Vercel build configuration](https://vercel.com/docs/builds/configure-a-build)
+- [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json)
+
+## Environment variable inventory
+
+No secret value is recorded here.
+
+| Variable | Required | Classification | Evidence and use |
+|---|---|---|---|
+| `DATABASE_URL` | Hosted database/migration | Server-only secret | `api/bridge.js`, `server/migrate.js`, `server/db.js` |
+| `APP_ORIGIN` | Hosted database/admin mode | Server-only public configuration | Exact HTTPS origin for origin/CSRF validation |
+| `ADMIN_PASSWORD_HASH` | Hosted Studio | Server-only secret verifier | Strong random password setup output |
+| `RATE_LIMIT_KEY` | Hosted API | Server-only secret | HMAC/rate-limit key, exactly 32 canonical base64url bytes |
+| `VAPID_PUBLIC_KEY` | Optional push | Server-only configuration; public result exposed by `/api/push/config` | Push public key |
+| `VAPID_PRIVATE_KEY` | Optional push | Server-only secret | Push private key |
+| `VAPID_SUBJECT` | Optional push | Server-only configuration | Maintained HTTPS or `mailto:` contact |
+| `VERCEL` | Platform-provided | Server-only platform marker | Set by Vercel to `1`; enables Vercel forwarding handling |
+| `STUDIO_PASSWORD` | Setup-only | Server-only raw secret | Output of creator setup; never deploy |
+| `FOR_POEM_TEST_POSTGRES` | Test-only | Nonproduction test control | Set to `1` for disposable PostgreSQL integration |
+| `FOR_POEM_TEST_BROWSER` | Test-only | Nonproduction test control | `chromium`, `firefox`, or `webkit` |
+| `FOR_POEM_TEST_CAPTURE` | Test-only | Nonproduction local path | Optional integration screenshot path |
+
+There are no public `VITE_*` variables. Vite built-ins `DEV` and `PROD` do not require deployment configuration.
+
+## Git initialization and exclusion procedure
+
+The workspace has no usable Git metadata. Initialize without a remote or commit:
+
+```sh
+git init -b main
+git check-ignore -v _development_archive/ test-results/ node_modules/ dist/ .env
+git status --short
+git add .
+git diff --cached --stat
+git diff --cached --name-only
+```
+
+Before staging, run:
+
+```sh
+npm run audit:public
+npm run build
+grep -RInE '(PRIVATE KEY|PASSWORD=|ADMIN_PASSWORD_HASH=|DATABASE_URL=|BEGIN [A-Z ]*PRIVATE KEY)' \
+  --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist \
+  --exclude-dir=_development_archive --exclude-dir=test-results .
+```
+
+Excluded by `.gitignore`:
+
+- `_development_archive/`
+- `test-results/`
+- `node_modules/`
+- `dist/`
+- `.env` and `.env.*`
+- Coverage and Playwright report directories
+- `.vercel/`
+- `.DS_Store`
+- Private-key and certificate files
+- SQLite, DB, dump, backup and temporary files
+- `private/`, `_private/`, `personal-media/`, `tmp/` and `temp/`
+
+The `.env.example` exception remains safe. `migrations/001_services.sql` is source and must remain tracked. Never add real private letters, media, credentials, databases or owner backups.
+
+No commit, remote or push was performed. A private GitHub repository may be created only after owner authorization:
+
+```sh
+gh repo create for-poem --private --source=. --remote=origin
+git add -A
+git diff --cached --stat
+git commit -m "Initial public-safe For Poem source
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+git push -u origin main
+```
+
+## Neon configuration and migration
+
+Provision a dedicated Neon project for personal use. Use preview and production branches or separate projects. Keep the preview database synthetic.
+
+1. Verify current Neon Free eligibility and limits.
+2. Create/select the branch and database.
+3. Copy the pooled connection string for server use.
+4. Migrate with an owner/schema role from an owner-only environment file.
+5. Replace runtime `DATABASE_URL` with a lower-privilege runtime role.
+6. Test TLS `sslmode=require` and Neon pooling.
+
+Owner-only migration environment:
+
+```sh
+umask 077
+cat > /tmp/for-poem-preview.env <<'EOF'
+DATABASE_URL=<owner migration connection string>
+EOF
+chmod 600 /tmp/for-poem-preview.env
+node --env-file=/tmp/for-poem-preview.env server/migrate.js
+```
+
+The migration reads `migrations/001_services.sql`, applies it in `BEGIN`/`COMMIT`, and prints `Service schema applied.`. A failure prints `Service migration failed. Check the database connection and migration privileges.` There is no repository down-migration.
+
+Local disposable database verification:
+
+```sh
+FOR_POEM_TEST_POSTGRES=1 FOR_POEM_TEST_BROWSER=chromium npm run test:integration
+```
+
+Official references:
+
+- [Neon project setup](https://neon.com/docs/get-started/signing-up)
+- [Neon connection strings](https://neon.com/docs/connect/connect-from-any-app)
+- [Neon branches](https://neon.com/docs/manage/branches)
+- [Neon roles](https://neon.com/docs/manage/roles)
+
+## Admin initialization
+
+Generate a random creator password, verifier and rate-limit key outside source control:
+
+```sh
+umask 077
+node server/setup.js creator > /tmp/for-poem-creator.env
+```
+
+Save `STUDIO_PASSWORD` in the owner password manager. Set `ADMIN_PASSWORD_HASH` and `RATE_LIMIT_KEY` in the Vercel environment for the matching preview or production scope. Never set or log the raw password in Vercel.
+
+Set `APP_ORIGIN` to the exact deployment origin and `DATABASE_URL` to the matching database. Deploying admin routes with no database, origin, password verifier or rate key disables hosted services with `503 unavailable`.
+
+Optional push:
+
+```sh
+node server/setup.js push
+```
+
+Set `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT`. Keep VAPID subjects stable and maintained.
+
+## Preview deployment
+
+Only after private repository authorization:
+
+1. Configure Vercel Vite preset, Node 26.x, build `npm run build`, install `npm ci --ignore-scripts`, output `dist`.
+2. Set only preview-scope database, origin, auth and push variables.
+3. Create a preview Neon branch or project with synthetic data.
+4. Apply migration once.
+5. Deploy the private branch or preview commit.
+6. Run the acceptance checklist below.
+7. Record browser, OS, URL, pass/fail and evidence.
+
+No preview deployment may contain real recipient content or real private data.
+
+## Production deployment
+
+Production requires explicit owner authorization:
+
+1. Complete preview GO checklist.
+2. Confirm public demo content and licenses.
+3. Confirm separate production Neon and Vercel credentials.
+4. Set production environment variables.
+5. Apply migration with a schema-owner role.
+6. Switch runtime `DATABASE_URL` to lower-privilege access.
+7. Deploy the reviewed private commit.
+8. Verify `/`, `/studio/`, `/api/content/public`, auth boundaries and PWA behavior.
+9. Remove temporary invites/subscriptions and keep raw credentials in the password manager.
+
+Do not publish real private content through CI or a public repository.
+
+## Acceptance testing checklist
+
+### Preview
+
+- [ ] First launch and safe welcome
+- [ ] English/Bahasa Indonesia
+- [ ] Onboarding and reload persistence
+- [ ] Capybara care, wardrobe and close/reopen
+- [ ] Representative 17-app paths
+- [ ] All 13 Arcade loops
+- [ ] IndexedDB/local backup restore
+- [ ] Anonymous Studio denial
+- [ ] Admin login failure throttle and success
+- [ ] CSRF and cross-origin denial
+- [ ] Logout and session expiry
+- [ ] Recipient invite redeem once and revoke
+- [ ] Public publish/recipient publish/withdraw/rollback
+- [ ] Sync explicit opt-in and allowlist
+- [ ] Sync conflict, corruption, recovery and remote deletion
+- [ ] Private canaries absent from network and server stores
+- [ ] PWA install and offline reload
+- [ ] Downloaded Arcade offline
+- [ ] Private API/Studio absent from service-worker cache
+- [ ] Waiting-worker update preserves local data
+- [ ] Network outage shows unavailable state
+- [ ] Optional push subscribe/send/unsubscribe
+- [ ] CSP and private cache headers
+- [ ] 320, 390, 844, 768, 1024, 1280, 1440 and 1920 CSS pixel layouts
+
+### Production
+
+- [ ] Same browser smoke on the exact HTTPS origin
+- [ ] Separate production database and credentials
+- [ ] No preview secrets or synthetic content
+- [ ] Public content authorized and safe
+- [ ] Migration complete once
+- [ ] Anonymous public fallback
+- [ ] Admin/recipient sync/auth boundaries
+- [ ] Push real transport where supported
+- [ ] Provider quota usage below free-tier plan
+- [ ] Rollback deployment tested
+- [ ] Recovery/restore owner identified
+- [ ] Source, commit and license records match the deployed build
+
+## Rollback procedure
+
+### Application
+
+Use the Vercel dashboard to promote or restore the last known good deployment. Confirm the static shell, public fallback and exact HTTPS origin. An application rollback does not revert database schema or content.
+
+### Database
+
+There is no down migration. Preserve a Neon branch or restore point before applying migrations. Revert by restoring or resetting the intended Neon environment only after a compatibility decision. Do not restore preview data into production.
+
+### Secrets
+
+Rotate `ADMIN_PASSWORD_HASH` and `RATE_LIMIT_KEY` if exposed. Revoke invitations and recipient sessions. Replace VAPID credentials if private push key exposure occurs. Revoke affected subscriptions.
+
+### Local data
+
+Keep IndexedDB independent of cache removal. Ask the recipient to retain user-controlled backup exports. The Settings UI supports category-scoped restore. Do not remove IndexedDB for application rollback.
+
+## Remaining blockers
+
+| Blocker | Status | Required evidence |
+|---|---|---|
+| Git metadata/source revision | BLOCKED | Initialize Git, inspect staged files, record commit and clean status |
+| Private GitHub repository | NOT AUTHORIZED | Owner approval and private remote only |
+| Vercel preview | NOT AUTHORIZED | Preview URL, project settings and smoke |
+| Neon preview/production | NOT AUTHORIZED | Branch/project, migration and runtime role verification |
+| Real push | NOT AUTHORIZED/NOT RUN | Consenting browser/device, generic send and unsubscribe |
+| Physical macOS Safari | NOT RUN/BLOCKED | Actual Safari install, audio, camera, drag and performance |
+| Physical iPhone | NOT RUN | Touch, rotation, safe area, keyboard, PWA/offline/push |
+| Physical Android | NOT RUN | Touch, keyboard, camera, PWA/offline/push |
+| Physical tablet/Windows | NOT RUN | Tablet rotation and Windows resize/install/audio |
+| Screen readers/accessibility | NOT RUN | Keyboard-only and VoiceOver/Narrator/Voice Assistant results |
+| 200% zoom and on-screen keyboard | NOT RUN | Physical and browser zoom smoke |
+| Physical camera/microphone | NOT RUN | Capture and cleanup on owner-authorized devices |
+| Audio latency/stuck notes | NOT RUN | Physical audio and sustained piano release |
+| Performance | PARTIAL | 30-minute soak and lab samples exist; repeat release candidate, actual 4G/low-power physical and interaction latency remain |
+| Hosted quota verification | NOT RUN | Dashboard screenshots/records for current free eligibility |
+
+## Archive isolation
+
+- `_development_archive/` contains 19 archived files.
+- It is excluded by `.gitignore` and `.vercelignore`.
+- It is absent from `public/`, `dist/`, public package inputs and the service-worker precache according to the isolation audit.
+- It remains intact and must not be moved into public source or deployment output.
+
+## GO and NO-GO decision
+
+**Preview GO:** NO-GO now. Required: owner-authorized private repository and accounts, separate preview Neon database, Vercel configuration, preview environment variables and hosted smoke.
+
+**Production GO:** NO-GO now. Required: preview GO, source traceability, complete migration and auth/sync/push smoke, physical-device and assistive-technology verification, release-candidate soak, no secret/private artifact in the repository and explicit owner publication authorization.

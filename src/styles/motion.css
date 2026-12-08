@@ -1,0 +1,24 @@
+.shell{--motion-ease-out:cubic-bezier(.23,1,.32,1);--motion-ease-travel:cubic-bezier(.77,0,.175,1);--motion-ease-sheet:cubic-bezier(.32,.72,0,1);--motion-feedback:140ms;--motion-control:240ms;--motion-reveal:460ms}
+.app-glyph{transition:transform 320ms var(--motion-ease-out)}
+.app-tile:active .app-glyph,.dock-app:active .app-glyph{transform:translateY(1px) scale(.96);transition-duration:var(--motion-feedback)}
+.window-menu>div{transform-origin:top right}
+.setup-panel{animation:setup-reveal 650ms var(--motion-ease-out) both}
+.setup-panel img{animation:setup-pet 900ms var(--motion-ease-out) both}
+.scene-water{position:absolute;inset:43% 10% 24%;pointer-events:none;z-index:-1;overflow:hidden;opacity:.27}
+.scene-water i{display:block;position:absolute;left:24%;top:35%;width:70px;height:12px;border-bottom:1px solid #fff3cd;border-radius:50%;animation:water-light 12s ease-in-out infinite}
+.scene-water i:nth-child(2){left:62%;top:68%;width:42px;animation-delay:-5s}
+.scene-water i:nth-child(3){left:43%;top:15%;width:32px;animation-delay:-8s}
+.shell[data-document-hidden=true] *,.shell[data-document-hidden=true] *::before,.shell[data-document-hidden=true] *::after{animation-play-state:paused!important}
+.shell[data-rendering=low] .scene-water,.shell[data-reduced-motion=true] .scene-water{display:none}
+.shell[data-reduced-motion=true] .setup-panel,.shell[data-reduced-motion=true] .setup-panel img{animation:none}
+.shell[data-reduced-motion=true] .app-glyph{transition:none}
+@media(hover:hover) and (pointer:fine){
+ .app-tile:hover .app-glyph{transform:translateY(-2px) rotate(-2deg)}
+ .dock-app:hover .app-glyph{transform:translateY(-3px) scale(1.09)}
+ .opening-skip:hover{border-color:var(--accent)}
+}
+@keyframes setup-reveal{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes setup-pet{from{opacity:0;transform:translateX(-6px) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes water-light{0%,100%{opacity:.15;transform:translateX(-4px) scaleX(.92)}50%{opacity:.65;transform:translateX(7px) scaleX(1.12)}}
+@media(prefers-reduced-motion:reduce){.scene-water{display:none}.app-glyph{transition:none}}
+.shell[data-reduced-motion=true] *,.shell[data-reduced-motion=true] *::before,.shell[data-reduced-motion=true] *::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "conditions": "Chromium emulated 390x844 DPR2, CDP CPU4x, latency150ms, down200000 bytes/s, up93750 bytes/s, local uncompressed preview, single cold sample",
+  "sample": {
+    "shellReadyMs": 925,
+    "lcp": 1168,
+    "cls": 0,
+    "resourceBytes": 42174,
+    "navigator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+  },
+  "sampleRevision": "Earlier uncommitted implementation snapshot, before the final storage and widget refinements",
+  "bundle": {
+    "revision": "a9c1be2",
+    "coreFiles": 45,
+    "rawBytes": 585626,
+    "gzipBytes": 185647,
+    "arcadeRawBytes": 64940
+  }
+}

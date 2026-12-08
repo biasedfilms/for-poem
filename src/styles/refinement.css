@@ -1,0 +1,59 @@
+/* Final shell details. Keep the classic silhouette and existing theme tokens. */
+.shell{--chrome-outline:color-mix(in srgb,var(--edge-dark) 82%,var(--ink));--taskbar-height:42px;font-size:13px}
+.shell .dock button,.shell .window-control,.shell .window-menu summary,.start-panel,.shell .app-window{border-radius:0}
+.shell .dock .dock-app[data-minimized=true] .app-glyph{opacity:.72}
+.shell .dock .dock-app[data-running=true]{border-bottom:2px solid var(--accent)}
+.shell .dock .dock-app[data-selected=true]{background:color-mix(in srgb,var(--chrome) 65%,var(--raised));border-bottom:2px solid var(--accent)}
+.shell .dock .dock-app:focus-visible,.shell .window-control:focus-visible{outline:1px dotted currentColor;outline-offset:-4px}
+.shell .window-bar h2{min-width:0;line-height:1.4}
+.shell .app-window[data-mode=max]{box-shadow:var(--bevel)}
+.shell .app-window[data-dragging=true] .window-bar{cursor:grabbing}
+.shell .window-grip{width:17px;height:17px;border-radius:0;z-index:3;background:repeating-linear-gradient(135deg,transparent 0 3px,var(--edge-dark) 3px 4px,var(--edge-light) 4px 5px,transparent 5px 7px)}
+.shell .window-menu>div{border-radius:0;background:var(--chrome);border:1px solid var(--chrome-outline);box-shadow:var(--bevel),2px 3px var(--shadow)}
+.shell .window-menu>div button{border-radius:0}
+.shell .app-body{overscroll-behavior:contain;scrollbar-width:thin;scroll-padding:12px}
+.shell .app-body :is(input,textarea,select){max-width:100%}
+.shell .app-body :is(button,input,textarea,select):focus-visible{outline-offset:2px}
+.shell .app-body .action{transition:background-color 120ms,color 120ms,border-color 120ms}
+.desktop-home .app-tile .app-label{background:#263b35d9;line-height:1.2;padding:2px 5px}
+.desktop-home .app-tile:focus-visible{outline:1px dotted #fff;outline-offset:-3px}
+.desktop-home .app-tile .app-glyph{transition:transform 130ms var(--motion-ease-out),filter 130ms}
+.shell .start-panel{box-shadow:var(--bevel),2px 3px 0 var(--shadow);max-height:calc(100% - var(--taskbar-height) - 12px)}
+.start-content .search-box{box-shadow:inset 1px 1px var(--edge-dark);border-radius:0}
+.start-list{scrollbar-color:var(--edge-dark) var(--chrome)}
+.shell .scene-wordmark{pointer-events:none}
+.shell .scene-footer{pointer-events:none}
+.shell .toast{bottom:calc(var(--taskbar-height) + 9px);right:8px;border-radius:0;border-color:var(--edge-dark);box-shadow:var(--bevel),2px 3px 0 var(--shadow);max-width:min(360px,calc(100% - 16px));font-size:13px;line-height:1.4}
+.shell .setup-panel{border-radius:0;border-color:var(--edge-dark);box-shadow:var(--bevel),3px 3px 0 var(--shadow);max-height:calc(100% - 24px);overflow:auto}
+.shell .shell-dialog{border-radius:0;border-color:var(--edge-dark);box-shadow:var(--bevel),3px 3px 0 var(--shadow)}
+@media(hover:hover) and (pointer:fine){
+ .desktop-home .app-tile:hover .app-glyph{transform:translateY(-2px);filter:drop-shadow(1px 3px #44384165)}
+ .shell .dock .dock-app:hover .app-glyph{transform:translateY(-1px)}
+ .shell .window-control.control-close:hover{background:#f2ced0;color:#632b35}
+ .shell .window-control:not(.control-close):hover,.shell .window-menu summary:hover{background:var(--raised)}
+}
+@media(max-width:760px),(max-height:480px) and (pointer:coarse){
+ .shell{--taskbar-height:calc(57px + env(safe-area-inset-bottom));font-size:14px}
+ .shell .dock .system-tray button{min-width:44px}
+ .shell .window-bar h2{font-size:14px}
+ .shell .app-body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px}
+ .shell .window-grip{display:none}
+ .shell .desktop-home .app-tile .app-label{font-size:11px}
+ .shell .scene-header .scene-date{min-height:36px}
+ .shell .scene-header .phase-label{min-height:36px}
+ .shell .scene-wordmark{max-width:49%}
+ .shell .setup-panel{bottom:8px}
+}
+@media(max-width:350px){.shell .dock .system-time{min-width:43px;padding-inline:2px}.shell .dock .dock-apps{padding-inline:1px}.shell .dock .start-button{min-width:58px}}
+@media(prefers-contrast:more){.shell .app-tile .app-label{background:#24332e}.shell .dock button,.shell .window-control{border-color:var(--ink)}}
+.shell .switcher-grid .switcher-task{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 9px;text-align:left;align-items:center;border-radius:0;min-height:46px;justify-content:start}
+.switcher-task svg{grid-row:span 2}.switcher-name{font-weight:600;min-width:0;overflow-wrap:anywhere}.switcher-task small{grid-column:2;color:var(--muted);font-size:11px}
+.shell .settings-group{border-radius:0;box-shadow:inset 1px 1px var(--edge-light)}
+.shell .settings-group h3{font-size:16px;font-weight:700;letter-spacing:0}
+.shell .settings-page :is(select,input:not([type=checkbox]):not([type=range])),.shell .settings-arrangement li button{border-radius:0}
+.shell .local-dialog{border-radius:0;border:1px solid var(--edge-dark);box-shadow:var(--bevel),3px 3px var(--shadow)}
+@media(max-width:760px),(max-height:480px) and (pointer:coarse){.shell .settings-arrangement li button{min-height:44px;min-width:36px}.shell .setting-line{min-height:44px}.shell .setting-field{max-width:64%}}
+
+/* Keep the title readable across the full width, including custom accents. */
+.shell .app-window[data-active=true] .window-bar{background:var(--title-bg);color:var(--title-fg)}
+@media(max-width:350px){.switcher-grid{grid-template-columns:minmax(0,1fr)}}
