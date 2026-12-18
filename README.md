@@ -1,14 +1,14 @@
 # For Poem
 
-A browser desktop with a capybara, a piano and a music box.
+I made Poem a little desktop with a piano, a music box and a capybara she can name. The room changes with the time of day. She can give the capybara a new outfit, tend the garden or leave a drawing in the gallery.
 
-For Poem includes 17 apps and 13 games, with desktop and mobile shells, four day phases, English and Bahasa Indonesia, persistent personalization and local backups.
+The desktop works in English and Bahasa Indonesia. It has a separate layout for phones.
 
-The piano, letters, notes, journal, gallery, drawing, photo booth, garden and games share one restrained desktop interface. The original capybara companion has care interactions, outfits and room decoration.
+## What stays on the device
 
-Notes, journal entries, personal calendar items, imported media and private files stay on the device. Optional cloud sync is limited to an explicit encrypted allowlist. Camera, weather and notification permissions remain opt-in.
+Notes, journal entries, personal calendar items, imported media and private files stay on the device. The optional sync service only handles a limited set of encrypted settings. Camera access, weather and notifications are optional too.
 
-Built with vanilla JavaScript, CSS and HTML; Vite; IndexedDB; Web Crypto; a service worker; and an optional serverless API backed by PostgreSQL.
+The desktop uses JavaScript and IndexedDB. The [server notes](server/README.md) cover letters, invitations and recovery codes.
 
 Created by Mikael Kalesaran.
 
